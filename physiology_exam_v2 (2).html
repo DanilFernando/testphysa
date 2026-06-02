@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Екзаменаційний білет — Фізіологія</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f4f4f6;
+            color: #111111;
+            margin: 0;
+            padding: 10px;
+            line-height: 1.4;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .ticket-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #222222;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 18px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+        .header p {
+            font-size: 13px;
+            margin: 2px 0;
+            font-style: italic;
+        }
+        
+        /* Фіксована плаваюча кнопка збоку */
+        .floating-action-btn {
+            position: fixed;
+            right: 15px;
+            top: 45%;
+            transform: translateY(-50%);
+            z-index: 9999;
+            background-color: #007bff;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            width: 45px;
+            word-wrap: break-word;
+            text-align: center;
+            line-height: 1.2;
+            font-family: 'Times New Roman', serif;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .floating-action-btn:active {
+            background-color: #0056b3;
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        /* Панель результатів */
+        .result-panel {
+            display: none;
+            background-color: #e9ecef;
+            border: 2px solid #6c757d;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .result-score {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+        .result-details {
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #eaeaea;
+            padding: 6px 10px;
+            margin: 20px 0 12px 0;
+            border-left: 4px solid #333333;
+        }
+        .question-block {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #cccccc;
+        }
+        .question-block:last-child {
+            border-bottom: none;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        .btn-panel {
+            margin-bottom: 10px;
+        }
+        .btn-hint {
+            background-color: #f0f0f0;
+            border: 1px solid #b5b5b5;
+            color: #333333;
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Times New Roman', serif;
+        }
+        .hint-text {
+            display: none;
+            background-color: #fff9e6;
+            border-left: 3px solid #ffcc00;
+            padding: 8px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            font-style: italic;
+            text-align: justify;
+        }
+        .options-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        .option-item {
+            font-size: 13px;
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            transition: background-color 0.15s;
+        }
+        .option-letter {
+            font-weight: bold;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+        .option-text {
+            text-align: justify;
+        }
+
+        /* Стан вибору користувачем під час тестування */
+        .option-item.selected {
+            background-color: #e6f2ff;
+            border-color: #007bff;
+        }
+
+        /* Стилі після завершення тесту */
+        .option-item.correct-match {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .option-item.incorrect-match {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+        .option-item.missed-match {
+            border: 2px dashed #28a745 !important;
+            background-color: #f9fff9;
+        }
+
+        .explanation-block {
+            display: none;
+            background-color: #f8f9fa;
+            border-left: 3px solid #007bff;
+            padding: 10px;
+            font-size: 12.5px;
+            margin-top: 10px;
+            border-radius: 0 4px 4px 0;
+            text-align: justify;
+        }
+        .explanation-title {
+            font-weight: bold;
+            color: #0056b3;
+            margin-bottom: 4px;
+        }
+        .score-info {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #555555;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Плаваюча кнопка для швидкого завершення тесту з будь-якого місця прокрутки -->
+<button class="floating-action-btn" id="floatingSubmitBtn" onclick="submitExam()">ЗДА ТИ</button>
+
+<div class="ticket-container">
+    <div class="header">
+        <h1>Екзаменаційний білет</h1>
+        <p>Дисципліна: Нормальна фізіологія</p>
+        <p>Результати та молекулярні розбори з'являться виключно після повного завершення тесту</p>
+    </div>
+
+    <!-- Блок загального результату у верхній частині (відкриється після кліку) -->
+    <div class="result-panel" id="resultPanel">
+        <div class="result-score" id="resultScore">Ваш результат: 0 балів</div>
+        <div class="result-details" id="resultDetails">Розділ І: 0/40 | Розділ ІІ: 0/40</div>
+    </div>
+
+    <!-- РОЗДІЛ 1 -->
+    <div class="section-title">Розділ І. Тести з однією правильною відповіддю (1 бал за тест)</div>
+
+    <!-- Тест 1 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">1. На який тип транспорту впливають блокатори «протонної» помпи в шлунку?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Згадайте, чи витрачає фермент H⁺/K⁺-АТФаза енергію АТФ безпосередньо під час перенесення іонів.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Первинний активний транспорт</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Проста дифузія</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Полегшена дифузія</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Осмос</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Екзоцитоз</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Блокатори протонної помпи (наприклад, омепразол) зупиняють роботу H⁺/K⁺-АТФази на апікальній мембрані парієтальних клітин шлунка. Цей білок-переносник безпосередньо розщеплює АТФ для отримання енергії, щоб викачати іони H⁺ у просвіт шлунка проти їхнього величезного концентраційного градієнта. Це класичний приклад первинного активного транспорту. Проста і полегшена дифузії, як і осмос, є пасивними процесами (без АТФ). Екзоцитоз — це процес виділення макромолекул з везикул, а не іонний транспорт.
+        </div>
+    </div>
+
+    <!-- Тест 2 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">2. Що запобігає накопиченню ацетилхоліну у синаптичній щілині і спричиняє тривале скорочення м'язів?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Який фермент локалізований безпосередньо у синаптичній щілині для швидкої інактивації медіатора?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гідроліз ацетилхоліну ферментом ацетилхолінестеразою</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Дифузія ацетилхоліну до постсинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Активний транспорт ацетилхоліну до пресинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Пасивний транспорт ацетилхоліну до пресинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Гідроліз ацетилхоліну ферментом моноамінооксидазою</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Ацетилхолінестераза, що локалізована в синаптичній щілині нервово-м'язового синапсу, миттєво гідролізує ацетилхолін на холін та оцтову кислоту. Це очищає рецептори і дозволяє м'язу розслабитися. Блокада цього ферменту викликає тетанію (судоми). Дифузія занадто повільна. Зворотного транспорту цілої молекули не існує (всмоктується лише залишок холіну). Моноамінооксидаза працює в симпатичних синапсах, руйнуючи норадреналін.
+        </div>
+    </div>
+
+    <!-- Тест 3 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">3. Збудливість клітини зменшується до 0 за умов розвитку:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Яка фаза потенціалу дії супроводжується повною інактивацією натрієвих каналів?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Локальної відповіді</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Слідової деполяризації</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Слідової гіперполяризації</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Фази деполяризації ПД</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зменшення КРД</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Під час фази швидкої деполяризації мембрана перебуває у стані абсолютної рефрактерності (збудливість = 0). Молекулярно це пояснюється тим, що всі потенціалзалежні натрієві канали або вже масивно відкриті (m-ворота), або переходять у стан інактивації (закриваються h-воротами). Жоден новий стимул не зможе викликати новий потенціал дії. Під час локальної відповіді, слідової деполяризації та зменшення КРД збудливість навпаки підвищена. При слідовій гіперполяризації вона знижена, але не до нуля (відносна рефрактерність).
+        </div>
+    </div>
+
+    <!-- Тест 4 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">4. Після введення людині курареподібної речовини виникає розслаблення всіх скелетних м’язів. Що є причиною цього явища?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ці речовини виступають конкурентними антагоністами медіатора на постсинаптичній мембрані.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Порушення виділення ацетилхоліну</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Блокада Са²⁺– каналів пресинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Порушення синтезу холінестерази</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Блокада Н- холінорецепторів постсинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Порушення синтезу ацетилхоліну</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Курареподібні речовини (міорелаксанти) є конкурентними антагоністами. Вони мають спорідненість до Nm-нікотинових холінорецепторів кінцевої пластинки м'яза, сідають на них, але не здатні відкрити натрієві канали. Ацетилхолін не може подіяти, збудження не передається, м'яз повністю розслаблюється. Кураре не впливає на пресинаптичную мембрану, тому виділення ацетилхоліну, канали Са²⁺ та синтез медіатора не порушуються. Фермент холінестераза також не блокується.
+        </div>
+    </div>
+
+    <!-- Тест 5 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">5. Під час розвитку ПД нервового волокна інактивація натрієвих каналів виникає в період:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">У який фізіологічний період мембрана стає абсолютно незбудливою через закриття h-воріт?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Слідового деполяризаційного потенціалу</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Абсолютної рефрактерності</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">МПС</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Слідового гіперполяризаційного потенціалу</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Локальної відповіді</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Інактивація натрієвих каналів (закриття повільних внутрішньомембранних h-воріт) унеможливлює потік натрію всередину клітини. Канал фізично "заблокований" і не реагує на жодні стимули, що формує фазу абсолютної незбудливості (рефрактерності). Під час МПС канали закриті швидкими активаційними воротами, але готові до роботи. Під час слідових потенціалів канали вже виходять зі стану інактивації.
+        </div>
+    </div>
+
+    <!-- Тест 6 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">6. Яку кількість нейронів містить еферентна частина соматичної рефлекторної дуги?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Згадайте, чи переривається соматичне нервове волокно в периферичних гангліях на відміну від вегетативного.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">1 нейрон</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">2 нейрони</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">3 нейрони</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">4 нейрони</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Жодного нейрона</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Соматична рефлекторна дуга (яка керує поперечно-посмугованими м'язами) не має гангліїв на периферії. Тіло єдиного еферентного нейрона (альфа-мотонейрона) лежить у передніх рогах спинного мозку, а його довгий аксон йде безперервно аж до самого м'яза. Еферентна ланка вегетативної нервової системи містить обов'язково 2 нейрони (прегангліонарний та постгангліонарний).
+        </div>
+    </div>
+
+    <!-- Тест 7 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">7. У хворого спостерiгається тремтіння рук, що пов’язане з хворобою Паркiнсона. Дефiцит якого медiатора стрiопалiдарної системи призводить до таких симптомiв?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Цей нейромедіатор синтезується нейронами чорної речовини (substantia nigra).</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Дофамiн</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">ГАМК</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Субстанцiя Р</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Норадреналiн</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Серотонін</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Хвороба Паркінсона — це нейродегенеративне захворювання, при якому гинуть дофамінергічні нейрони чорної речовини середнього мозку. У нормі дофамін гальмує холінергічні нейрони стріатума. Його дефіцит викликає переважання ацетилхоліну, що проявляється тремором у спокої та ригідністю м'язів. Дефіцит ГАМК викликає хорею Гантінгтона. Серотонін і норадреналін задіяні в емоціях, а субстанція Р є медіатором болю.
+        </div>
+    </div>
+
+    <!-- Тест 8 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">8. Гіперкінез (хорея, атетоз), найбільш ймовірно пов’язані з ураженням:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Яка структура базальних гангліїв виступає гальмівним «фільтром» для надлишкових мимовільних рухів?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гіпоталамуса</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Блідої кулі</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Мозочка</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Хвостатого ядра</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Таламуса</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Хвостате ядро (разом з лушпиною) є гальмівним "фільтром" для мимовільних рухів. При його ураженні (особливо ГАМК-ергічних нейронів) зникає гальмування рухових центрів, що призводить до появи надлишкових, неконтрольованих рухів (гіперкінезів — хореї, атетозу). Ураження блідої кулі або чорної речовини викликає бідність рухів (гіпокінезію). Мозочок відповідає за координацію (атаксія).
+        </div>
+    </div>
+
+    <!-- Тест 9 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">9. У людини, яка вийшла із затемненого приміщення на яскраве світло, спостерігається звуження зіниць. Структури ЦНС, що забезпечують зіничную реакцію, знаходяться на рівні:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">У якій структурі стовбура мозку лежать парасимпатичні ядра ІІІ пари черепних нервів (ядра Якубовича)?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Середнього мозку</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Проміжного мозку</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Довгастого мозку</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Моста</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Мозочка</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Зіничний рефлекс є вегетативним. Аферентна інформація від сітківки йде у претектальну ділянку середнього мозку. Звідти вона переключається на парасимпатичні ядра Якубовича (ІІІ пара ЧМН), які знаходяться в середньому мозку і посилають команду на звуження зіниці.
+        </div>
+    </div>
+
+    <!-- Тест 10 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">10. В обстежуваного відсутній колінний рефлекс. Вкажіть рівень ушкодження спинного мозку.</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Рефлекторна дуга цього міотатичного рефлексу замикається у сегментах, що дають початок стегновому нерву.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">V-VII шийні сегменти</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">VII-VIII грудні</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">IX-X грудні</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">III-IV поперекові сегменти</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">I-II поперекові</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Колінний рефлекс — це міотатичний рефлекс, дуга якого замикається в ділянці 3-го та 4-го поперекових сегментів (L3-L4) спинного мозку. Це зона виходу стегнового нерва, який іннервує чотириголовий м'яз стегна (квадрицепс).
+        </div>
+    </div>
+
+    <!-- Тест 11 -->
+    <div class="question-block" data-type="single" data-correct="E">
+        <div class="question-text">11. У жаби зруйнували структуру ЦНС, внаслідок чого тварина нахилилася в бік руйнування через суттєве зменшення тонусу м’язів-розгиначів. Яку структуру зруйнували?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Яке ядро довгастого мозку (назване на честь Дейтерса) потужно активує тонус м'язів-розгиначів?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Бліду кулю</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Червоне ядро</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Чотирипагорбове тіло</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Чорну речовину</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Латеральне вестибулярне ядро</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Латеральне вестибулярне ядро (Дейтерса) генерує імпульси, які по вестибулоспінальному тракту потужно збуджують альфа- та гамма-мотонейрони м'язів-розгиначів. Якщо його зруйнувати, тонус розгиначів з цього боку різко впаде, і протилежна сторона перетягне тіло на себе.
+        </div>
+    </div>
+
+    <!-- Тест 12 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">12. Жінка скаржиться на безсоння, неможливість заснути. Порушення функціонування яких нейромедіаторних систем пояснює описану симптоматику?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Цей нейромедіатор синтезується ядрами шва стовбура мозку і є головним ініціатором повільного сну.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Cеротонінергічної</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">ГАМК-ергічної</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Адренергічної</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Холінергічної</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Дофамінергічної</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Серотонін, який виділяється ядрами шва (raphe nuclei) у стовбурі мозку, є головним індуктором повільнохвильового сну. Блокада синтезу серотоніну експериментально або клінічно викликає абсолютне безсоння.
+        </div>
+    </div>
+
+    <!-- Тест 13 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">13. Обстежуваний знаходиться у фазі швидкохвильового сну. Про це свідчить реєстрація на ЕЕГ:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Цей сон називають парадоксальним: тіло розслаблене, але ритм ЕЕГ відповідає активному стану кори.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Альфа-хвилі</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Бета-хвилі</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Дельта-хвилі</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Тета-хвилі</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Альфа веретена</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Фаза швидкохвильового (REM) сну є парадоксальною. Тіло повністю розслаблене, але мозок активно працює (сновидіння). На ЕЕГ реєструється десинхронізована активність — бета-хвилі (висока частота, низька амплітуда), ідентична такій при активній бадьорості.
+        </div>
+    </div>
+
+    <!-- Тест 14 -->
+    <div class="question-block" data-type="single" data-correct="C">
+        <div class="question-text">14. Сангвінік відрізняється від флегматика:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Обидва типи є сильними та врівноваженими, проте один з них дуже інертний, а інший — адаптивний.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Силою процесів збудження</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Врівноваженістю нервових процесів</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Рухливістю нервових процесів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Слабкістю нервових процесів</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Усі відповіді неправильні</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            У типології І. Павлова і сангвінік, і флегматик належать до сильного та врівноваженого типу нервової системи. Їхня єдина відмінність — рухливість нервових процесів (швидкість перемикання збудження на гальмування). У сангвініка вона висока, у флегматика — низька (інертність).
+        </div>
+    </div>
+
+    <!-- Тест 15 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">15. Особливістю автономної нервової системи є наявність двох нейронів у еферентній ланці рефлекторної дуги. За допомогою якого з наведених нейромедіаторів здійснюється передача збудження у вегетативних гангліях?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Усі прегангліонарні волокна (і симпатичні, і парасимпатичні) виділяють один універсальний медіатор.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Ацетилхоліну</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Дофаміну</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Глутамату</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Норадреналіну</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Серотоніну</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Усі прегангліонарні нейрони (і симпатичні, і парасимпатичні) виділяють у вегетативних гангліях ацетилхолін. Він зв'язується з Nn-нікотиновими рецепторами на мембрані постгангліонарного нейрона. Норадреналін виділяється вже переважно постгангліонарними симпатичними волокнами в органах-мішенях.
+        </div>
+    </div>
+
+    <!-- Тест 16 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">16. Після обстеження пацієнта в клініці нервових хвороб встановлена відсутність звуження зіниці при дії світла. З ураженням яких структур головного мозку це пов’язано?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Звуження зіниці забезпечує парасимпатична частина III пари черепних нервів.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Червоних ядер середнього мозку</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Вегетативних ядер ІІІ пари черепно-мозкових нервів</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Ретикулярних ядер середнього мозку</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Ядер гіпоталамуса</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Ретикулярних ядер довгастого мозку</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            За звуження зіниці відповідає M-сфінктер зіниці, який іннервується постгангліонарними парасимпатичними волокнами. Їхні прегангліонарні нейрони знаходяться саме у вегетативних додаткових ядрах окорухового нерва (ІІІ пара).
+        </div>
+    </div>
+
+    <!-- Тест 17 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">17. За обідом людина з'їла солоного оселедця і картоплю з солоним огірком. Через деякий час у неї виникла спрага. Імпульсація від яких рецепторів зумовила це відчуття?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Надлишок солі підвищує осмотичний тиск крові, що реєструється у проміжному мозку.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Осморецептори гіпоталамусу</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Волюморецептори порожнистих вен і передсердь</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Осморецептори печінки</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Волюморецептори гіпоталамусу</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Барорецептори дуги аорти</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Солона їжа підвищує осмотичний тиск плазми крові. Центральні осморецептори переднього гіпоталамуса втрачають воду (зморщуються). Це генерує серію потенціалів дії, що формують відчуття спраги та стимулюють виділення вазопресину.
+        </div>
+    </div>
+
+    <!-- Тест 18 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">18. У людини крововилив у задню центральну звивину, що призвело до порушення з протилежного боку такої чутливості:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ця кора є первинною соматосенсорною зоною, куди надходять сигнали від шкіри та суглобово-м'язової ланки.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Шкірної та пропріоцептивної</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зорової</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Слухової</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Нюхової і смакової</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Слухової і зорової</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Задня центральна звивина (постцентральна) є первинною соматосенсорною корою. Вона приймає аферентні імпульси від тактильних, больових і температурних рецепторів шкіри, а також від пропріорецепторів м'язів і суглобів протилежної половини тіла (через перехрест шляхів).
+        </div>
+    </div>
+
+    <!-- Тест 19 -->
+    <div class="question-block" data-type="single" data-correct="C">
+        <div class="question-text">19. У хворого відсутня провідність у язико-глотковому нерві. Відчуття якого смаку зникне у хворого?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Язико-глотковий нерв (ІХ пара) іннервує корінь язика (задню третину), де поріг до певного захисного смаку найнижчий.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Солодкого</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Солоного</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Гіркого</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Кислого й солоного</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Кислого</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Язико-глотковий нерв (ІХ пара ЧМН) іннервує задню третину (корінь) язика. Саме там локалізуються жолобуваті сосочки з рецепторами, що мають високу вибіркову чутливість до гірких речовин.
+        </div>
+    </div>
+
+    <!-- Тест 20 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">20. Лікар закапав в око хворого розчин атропіну (блокатор М-холінорецепторів), що буде спостерігатися і чому?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Блокада М-холінорецепторів паралізує сфінктер зіниці, даючи безконтрольну перевагу симпатичному мідріазу.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Стійке розширення зіниці</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Стійке звуження зіниці</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пресбіопія</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Тимчасова міопія</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Збільшення кривизни кришталика</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Атропін є конкурентним блокатором М-холінорецепторів. Він вимикає вплив парасимпатичної системи на циркулярний м'яз райдужки (який звужує зіницю). Через це починає домінувати радіальний м'яз (іннервується симпатикою), викликаючи стійке розширення (мідріаз).
+        </div>
+    </div>
+
+    <!-- Тест 21 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">21. У пацієнта різко знизився вміст іонів кальцію в крові. До збільшення секреції якого гормону це призведе?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Цей гормон активує остеокласти для вимивання кальцію з кісткового депо у плазму крові.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Паратгормону</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Соматотропіну</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Вазопресину</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Альдостерону</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Тирокальцитоніну</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Паратгормон секретується при гіпокальціємії. Головні клітини паращитоподібних залоз реагують на падіння Са²⁺ і виділяють ПТГ, який активує остеокласти для резорбції кістки та підвищує реабсорбцію кальцію у нирках. Тирокальцитонін діє навпаки.
+        </div>
+    </div>
+
+    <!-- Тест 22 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">22. Який з наведених гормонів накопичується в задній частці гіпофіза?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Нейрогіпофіз власні гормони не синтезує, а лише депонує речовини, що спускаються аксонами з гіпоталамуса.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Хоріонічний гонадотропін</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Окситоцин</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">АКТГ</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Соматостатин</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Мелатонін</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Окситоцин та вазопресин (АДГ) синтезуються великими нейронами ядер гіпоталамуса. По аксонах гіпоталамо-гіпофізарного тракту вони транспортуються в задню частку гіпофіза (нейрогіпофіз), де накопичуються в терміналах і виділяються у кров за сигналом.
+        </div>
+    </div>
+
+    <!-- Тест 23 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">23. Розпад глікогену в печінці стимулюється адреналіном. Який вторинний месенджер (посередник) при цьому утворюється у клітині?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Активація бета-адренорецепторів запускає Gs-білок та аденілатциклазний каскад.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">цАМФ</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Діацилгліцерол</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">цГМФ</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">CO</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">NO</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Адреналін через бета-адренорецептори активує Gs-білок, який стимулює аденілатциклазу. Цей фермент перетворює АТФ на циклічний АМФ (цАМФ), що є вторинним месенджером, який запускає каскад фосфорилювання та активацію глікогенфосфорилази.
+        </div>
+    </div>
+
+    <!-- Тест 24 -->
+    <div class="question-block" data-type="single" data-correct="E">
+        <div class="question-text">24. Штучну гіпотермію в медичній практиці застосовують для:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Зниження температури тіла сповільнює абсолютно всі ферментативні та метаболічні реакції клітин.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зменшення потреби тканин у кисні</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зменшення ступеня гіпоксії</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зниження інтенсивності метаболізму</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зменшення споживання кисню з крові</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Здійснення усіх зазначених процесів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Зниження температури тіла уповільнює біохімічні процеси (згідно з законами термодинаміки). Штучна гіпотермія знижує рівень метаболізму та споживання кисню клітинами, що робить тканини стійкішими до гіпоксії при тривалих операціях. Тому всі зазначені варіанти є правильними.
+        </div>
+    </div>
+
+    <!-- Тест 25 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">25. При гіпервентиляції легень збільшується дихальний коефіцієнт (ДК). Яка причина збільшення ДК у даному випадку?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Дихальний коефіцієнт — це відношення виділеного CO₂ до спожитого O₂. Що відбувається з CO₂ при частому глибокому диханні?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Збільшення виділення парів води</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зменшення споживання азоту</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зменшення виділення вуглекислого газу</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Збільшення виділення вуглекислого газу</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Збільшення споживання кисню</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Дихальний коефіцієнт (ДК) є співвідношенням об'єму виділеного CO₂ до спожитого O₂. Гіпервентиляція призводить до надмірного "вимивання" вуглекислого газу з альвеолярного повітря та крові (розвивається гіпокапнія). Через різке механічне збільшення чисельника у формулі, показник ДК тимчасово зростає.
+        </div>
+    </div>
+
+    <!-- Тест 26 -->
+    <div class="question-block" data-type="single" data-correct="D">
+        <div class="question-text">26. Який гормон стимулює синтез жирів?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Шукайте головний анаболічний гормон, який активує утилізацію глюкози та блокує процеси ліполізу.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Адреналін</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Тироксин</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Глюкокортикоїди</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Інсулін</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Глюкагон</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Інсулін є ключовим анаболічним гормоном. Він активує ліпопротеїнліпазу, стимулює перехід глюкози в жирні кислоти в адипоцитах та пригнічує активність гормончутливої ліпази, повністю блокуючи розпад жирів. Всі інші перелічені гормони є контринсулярними і стимулюють ліполіз.
+        </div>
+    </div>
+
+    <!-- Тест 27 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">27. Внаслідок захворювання нирок у пацієнта відмічаються набряки. В аналізах сечі масивна протеїнурія. Який механізм є основним у виникненні набряків у такого пацієнта?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Втрата альбумінів із сечею зменшує силу, яка утримує воду всередині судинного русла.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Підвищення осмотичного тиску плазми крові</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зниження онкотичного тиску плазми крові</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зниження онкотичного тиску лімфи</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зниження онкотичного тиску тканин</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зниження фільтраційного тиску в нирках</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Масивна протеїнурія означає значну втрату білків плазми (переважно альбумінів) через ушкоджений нирковий фільтр. Оскільки білки створюють онкотичний тиск плазми, що утримує рідину в капілярах, його падіння призводить до виходу води за градієнтом осмосу в інтерстицій, формуючи масивні ниркові набряки.
+        </div>
+    </div>
+
+    <!-- Тест 28 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">28. У жінки діагностовано гострий період захворювання на ГРВІ. Імуноглобуліни якого класу, ймовірно, будуть присутні в крові пацієнтки?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Який клас великих пентамерних імуноглобулінів першим синтезується під час первинної гострої імунної відповіді?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">IgM</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">IgD</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">IgA</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">IgG</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">IgE</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Імуноглобуліни класу M (IgM) є ранніми антитілами, які першими продукуються плазмоцитами при гострій фазі інфекційного процесу. Наявність IgM свідчить про свіже інфікування. IgG з'являються значно пізніше і забезпечують тривалий хронічний імунітет.
+        </div>
+    </div>
+
+    <!-- Тест 29 -->
+    <div class="question-block" data-type="single" data-correct="E">
+        <div class="question-text">29. Жінка з І (0) Rh- групою крові вийшла заміж за чоловіка з ІV (АВ) Rh+ групою крові. Який варіант групи крові і резус-фактора можна очікувати у дітей?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Мати передає лише алель 0. Батько з груою АВ передає або алель А, або В. Резус-позитивність є домінантним геном.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">І (0) Rh-</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">(АВ) Rh+</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">(АВ) Rh-</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">І (0) Rh+</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">ІІІ (В) Rh+</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Генотип матері за системою АВ0 — 00. Генотип батька — АВ. Дитина обов'язково отримає один алель "0" від матері та один домінантний алель від батька ("А" або "В"), що дає генотипи А0 (ІІ група) або В0 (ІІІ група). Оскільки батько резус-позитивний (домінантна ознака), дитина успадкує позитивний резус-фактор. Варіант ІІІ (В) Rh+ повністю відповідає законам генетики.
+        </div>
+    </div>
+
+    <!-- Тест 30 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">30. Цитрат натрію – це важливий антикоагулянт завдяки своїй здатності:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Який двовалентний катіон (IV фактор коагуляції) зв'язується цитратом у нерозчинну сіль, блокуючи гемостаз?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Повільно метаболізуватись</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Утворювати хелатні сполуки з Са²⁺</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зв'язувати фактор XIIІ</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зв’язувати вітамін К</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Буферувати основні групи факторів коагуляції</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Іони кальцію (Са²⁺) є незамінним IV фактором зсідання крові. Цитрат натрію зв'язує вільні іони Са²⁺ у стабільні розчинні хелатні комплекси, позбавляючи коагуляційний каскад критичного компонента, що перешкоджає тромбоутворенню в пробірці.
+        </div>
+    </div>
+
+    <!-- Тест 31 -->
+    <div class="question-block" data-type="single" data-correct="E">
+        <div class="question-text">31. Основний дихальний ритм генерується у:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ця група респіраторних нейронів довгастого мозку представлена переважно інспіраторними клітинами-водіями ритму.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Апнейстичному центрі</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Nucleus parabrachialis</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пневмотаксичному центрі</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Передньому мозку</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Дорсальній дихальній групі нейронів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Дорсальна респіраторна група (ДРГ) нейронів, розташована в довгастому мозку, є первинним генератором базового ритму дихання. Ці інспіраторні нейрони мають авторитмічну активність, посилаючи регулярні сигнали до діафрагмального нерва для здійснення спокійного вдиху.
+        </div>
+    </div>
+
+    <!-- Тест 32 -->
+    <div class="question-block" data-type="single" data-correct="E">
+        <div class="question-text">32. Як називається об'єм повітря, що залишається в легенях після максимально глибокого видиху:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Еластична тяга легень та опір грудної клітки не дозволяють альвеолам повністю злипнутися навіть при екстремальному видиху.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Дихальний об’єм</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Функціональна залишкова ємність легень</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Резервний об’єм видиху</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Життєва ємність легень</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Залишковий об’єм</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Навіть після максимального видиху в легенях залишається повітря, яке неможливо видалити фізично. Це залишковий об'єм (близько 1200 мл), який запобігає спаданню легеневої тканини та підтримує безперервний газообмін.
+        </div>
+    </div>
+
+    <!-- Тест 33 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">33. Крива дисоціації оксигемоглобіну зміщена вправо. Які зміни в організмі людини можуть бути причиною цього?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Зсув кривої вправо відображає зменшення афінності гемоглобіну до кисню, полегшуючи його віддачу працюючим тканинам у метаболічному вогнищі.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зменшення концентрації 2,3-дифосфоглицерату в еритроцитах</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Гіпертермія</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Алкалоз</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Гіпокапнія</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Гіпоксемія</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Зсув кривої дисоціації оксигемоглобіну вправо свідчить про зниження спорідненості гемоглобіну до O₂. Це відбувається під впливом чинників активного метаболізму (ефект Бора): підвищення температури (гіпертермія), накопичення CO₂ та іонів H⁺ (ацидоз). Ці фізіологічні зміни стимулюють вивільнення кисню капілярами у тканинне русло.
+        </div>
+    </div>
+
+    <!-- Тест 34 -->
+    <div class="question-block" data-type="single" data-correct="C">
+        <div class="question-text">34. У хворого під час обстеження встановлено подовження I-го тону серця. Походження I-го тону серця пов’язано з:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Перший тон є систолічним. Він виникає тоді, коли міокард шлуночків починає з силою стискати кров, блокуючи зворотний потік.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Відкриттям мітрального клапана</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Відкриттям трьохстулкового клапана</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Закриттям атріовентрикулярних клапанів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Закриттям аортального клапана</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Закриттям пульмонального клапана</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Перший тон серця (систолічний) формується переважно клапанним компонентом — закриттям атріовентрикулярних (мітрального та тристулкового) клапанів на початку систоли шлуночків. Закриття півмісяцевих клапанів формує другий тон.
+        </div>
+    </div>
+
+    <!-- Тест 35 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">35. Аналіз ЕКГ хворого виявив відсутність зубця Р. Тривалість і амплітуда QRS комплексу та зубця Т відповідають нормі. Що є водієм ритму серця даного пацієнта?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Зубець Р відображає деполяризацію передсердь від синусового вузла. Який вузол другого порядку генерує ритм при виключенні синусового?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Синусовий вузол</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Передсердно-шлуночковий вузол</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пучок Гіса</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Волокна Пуркіньє</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Міокард шлуночків</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Відсутність зубця Р свідчить про пригнічення функції синусового вузла. Оскільки шлуночковий комплекс QRS-T не змінений і шлуночки скорочуються у нормальному темпі, роль пейсмейкера взяв на себе атріовентрикулярний (передсердно-шлуночковий) вузол.
+        </div>
+    </div>
+
+    <!-- Тест 36 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">36. В експерименті встановлено, що при подразненні симпатичних нервових волокон спостерігається збільшення сили серцевих скорочень. З дією якого медіатора пов'язаний вказаний результат?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Постгангліонарні симпатичні термінали виділяють катехоламін, що діє на бета₁-адренорецептори міокарда.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Ацетилхоліну</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Норадреналіну</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Серотоніну</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Дофаміну</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">ГАМК</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Симпатичні постгангліонарні волокна іннервують робочий міокард і виділяють норадреналін. Він взаємодіє з бета₁-адренорецепторами кардіоміоцитів, збільшуючи вхід Са²⁺ через потенціалзалежні канали під час фази плато ПД, що посилює силу скорочення (позитивний інотропний ефект).
+        </div>
+    </div>
+
+    <!-- Тест 37 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">37. В умовах експерименту у тварини вимірювали залежність артеріального тиску від величини судинного опору. Вкажіть судини, в яких вона найвища?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Які мікроциркуляторні судини мають товстий шар гладких м'язів і називаються «кранами» серцево-судинної системи?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Артеріоли</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Артерії</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Аорта</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Вени</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Капіляри</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Артеріоли володіють найменшим радіусом та розвиненою гладком'язовою стінкою, тому створюють основний робочий гідродинамічний опір кровотоку (резистивні судини). Саме на рівні артеріол відбувається максимальне падіння кров'яного тиску.
+        </div>
+    </div>
+
+    <!-- Тест 38 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">38. У тварини заблокували діяльність підслизового нервового сплетення тонкої кишки. На якому із наведених процесів це позначиться найбільш негативно?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Мейснерівське (підслизове) сплетення контролює секреторні функції залоз та локальний кровообіг епітелію.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Секреція кишкового соку</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Пристінкове травлення</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Ритмічна сегментація</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Маятникоподібні рухи</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Всмоктування</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Підслизове (Мейснерівське) сплетення регулює переважно залозисту секрецію, виділення слизу та локальний кровообіг. Міжм'язове (Ауербахівське) сплетення повністю керує моторикою (маятникоподібні рухи, сегментація). Тому блокада підслизового сплетення порушить саме секреторні процеси.
+        </div>
+    </div>
+
+    <!-- Тест 39 -->
+    <div class="question-block" data-type="single" data-correct="A">
+        <div class="question-text">39. Систему ниркових канальців, що забезпечує концентрування і осмотичне розведення сечі, називають:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ця архітектура утворена паралельними колінами петлі Генле та прямими судинами мозкової речовини нирки.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Протиплинно-помножувальною канальцевою системою</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Системою трубочок</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Канальцевою системою</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Клубочковою системою</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Канальцево-клубочковою системою</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Петля Генле та збірні трубки працюють як протиплинно-помножувальна система. Висхідне коліно активно транспортує Na⁺ та Cl⁻ в інтерстицій мозкової речовини, створюючи високий гіперосмотичний градієнт, який витягує воду за законами осмосу з низхідного коліна.
+        </div>
+    </div>
+
+    <!-- Тест 40 -->
+    <div class="question-block" data-type="single" data-correct="B">
+        <div class="question-text">40. Хворий із пухлиною гіпофіза скаржиться на збільшення добового діурезу (поліурію). Рівень глюкози в плазмі крові – 4,8 ммоль/л. З порушенням синтезу якого гормону це може бути пов’язано?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Гормон задньої частки гіпофіза регулює вбудовування аквапоринів у збірні трубки для реабсорбції води. Глюкоза в нормі.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Альдостерон</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Вазопресин</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Натрійуретичний гормон</span></li>
+            <li class="option-item" data-letter="D"><span class="option-text">Інсулін</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Ангіотензин І</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Пухлина руйнує нейрогіпофіз, викликаючи дефіцит вазопресину (антидіуретичного гормону — АДГ). АДГ вбудовує білки-аквапорини в мембрани дистальних канальців та збірних трубок для реабсорбції води. Його нестача зумовлює виділення величезних об'ємів неконцентрованої сечі (синдром нецукрового діабету). Нормальний рівень глюкози виключає цукровий діабет.
+        </div>
+    </div>
+
+    <!-- РОЗДІЛ 2 -->
+    <div class="section-title">Розділ ІІ. Тести з двома правильними відповіддями (2 правильні = 1 б., 1 правильна = 0.5 б., помилка = 0 б.)</div>
+
+    <!-- Тест 2-1 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">1. Під час фази швидкої деполяризації потенціалу дії відбуваються дві специфічні зміни стану іонних каналів та руху іонів. Виберіть ці процеси:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Подумайте, які швидкі ворота натрієвих каналів відкриваються і куди спрямовується іон за електрохімічним градієнтом.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Закриваються інактиваційні h-ворота натрієвих каналів</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Відкриваються активаційні m-ворота натрієвих каналів</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Масивно відкриваються калієві канали</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Іони натрію лавиноподібно заходять у клітину за градієнтом</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Іони калію лавиноподібно заходять у клітину</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Досягнення критичного рівня деполяризації (КРД) призводить до миттєвого відкриття активаційних m-воріт потенціалзалежних натрієвих каналів. Через високий хімічний та електричний градієнт іони Na⁺ лавиноподібно проникають всередину клітини, зумовлюючи швидкий підйом потенціалу дії (деполяризація). h-ворота закриваються вже в кінці деполяризації.
+        </div>
+    </div>
+
+    <!-- Тест 2-2 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">2. Для фази абсолютної рефрактерності збудливої мембрани характерні дві такі молекулярно-фізіологічні ознаки:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">У цей період клітина повністю незбудлива через глуху інактивацію головних деполяризуючих каналів.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Збудливість мембрани значно перевищує норму</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збудливість мембрани дорівнює нулю</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Відбувається масивне відкриття хемозалежних калієвих каналів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Відбувається інактивація натрієвих потенціалзалежних каналів</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Мембрана здатна відповісти лише на надпороговий стимул</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            В період абсолютної рефрактерності збудливість падає до 0, і жоден стимул не здатний викликати новий імпульс. Молекулярною основою цього стану є повна інактивація потенціалзалежних Na⁺-каналів повільними h-воротами. Поки мембрана не реполяризується, ці ворота закриті.
+        </div>
+    </div>
+
+    <!-- Тест 2-3 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">3. Зв'язування гальмівних медіаторів (наприклад, ГАМК або гліцину) з рецепторами постсинаптичної мембрани викликає ГПСП завдяки збільшенню проникності для двох наступних іонів:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Гальмівний потенціал (ГПСП) — це гіперполяризація. Які іони мають вийти або зайти, щоб збільшити внутрішній негативний заряд клітини?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Іонів кальцію (Ca²⁺)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Іонів калію (K⁺)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Іонів хлору (Cl⁻)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Іонів натрію (Na⁺)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Іонів магнію (Mg²⁺)</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Гальмівні медіатори збільшують проникність мембрани до аніонів Cl⁻ та катіонів K⁺. Вхід негативно зарядженого Cl⁻ всередину клітини або вихід позитивного K⁺ назовні зміщує мембранний потенціал у бік гіперполяризації (ГПСП), що віддаляє клітину від КРД та гальмує збудження.
+        </div>
+    </div>
+
+    <!-- Тест 2-4 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">4. За допомогою яких двох механізмів місцеві анестетики (наприклад, лідокаїн) блокують проведення збудження по нервовому волокну?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Анестетики перекривають іонний потік, що відповідає за генерацію та розповсюдження висхідної фази потенціалу дії.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Блокада швидких потенціалзалежних натрієвих каналів</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Блокада Na⁺/K⁺-АТФ-ази</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Запобігання розвитку фази деполяризації</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Відкриття кальцієвих каналів</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Посилення окисно-відновних процесів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Місцеві анестетики блокують внутрішні пори потенціалзалежних Na⁺-каналів. Внаслідок цього іони натрію не можуть зайти в аксон, що повністю запобігає розвитку фази деполяризації. Без деполяризації генерація та проведення потенціалу дії стають неможливими.
+        </div>
+    </div>
+
+    <!-- Тест 2-5 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">5. Які два наслідки виникають при застосуванні курареподібних речовин (міорелаксантів) у нервово-м'язовому синапсі?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Міорелаксанти вимикають чутливість кінцевої пластинки м'яза до ацетилхоліну.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Порушення виділення ацетилхоліну з пресинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Конкурентна блокада Nm-холінорецепторів постсинаптичної мембрани</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Розслаблення посмугованих скелетних м'язів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Блокада ферменту ацетилхолінестерази</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Порушення синтезу ацетилхоліну</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Курареподібні речовини блокують нікотинові холінорецептори типу Nm на постсинаптичній мембрані скелетних м'язових волокон. Оскільки медіатор ацетилхолін більше не може зв'язатися з рецептором, збудження не передається, що веде до повного млявого розслаблення посмугованих скелетних м'язів.
+        </div>
+    </div>
+
+    <!-- Тест 2-6 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">6. Які два твердження є правильними щодо структурної організації соматичної рефлекторної дуги?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Згадайте, де лежить тіло рухового нейрона (мотонейрона) та чи є у цієї системи проміжні синапси за межами спинного мозку.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Еферентна частина містить два нейрони</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Еферентна частина містить лише один нейрон</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Тіло еферентного нейрона розташоване в передніх рогах спинного мозку</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Тіло еферентного нейрона розташоване в бічних рогах спинного мозку</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Reflex-дуга обов'язково має вегетативний ганглій на периферії</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Еферентна ланка соматичної рефлекторної дуги містить всього 1 нейрон — альфа- або гамма-мотонейрон. Тіла цих моторних нейронів локалізуються виключно в передніх рогах сірої речовини спинного мозку, а їхні мієлінізовані аксони прямують безпосередньо до скелетного м'яза.
+        </div>
+    </div>
+
+    <!-- Тест 2-7 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">7. У пацієнта виявлено ураження мозочка. Які два класичні симптоми будуть спостерігатися при цій патології?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Мозочок координує точність і плавність рухових актів. Ознаки його дисфункції посилюються під час виконання цілеспрямованої дії.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Тремтіння у стані спокою</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Інтенційний тремор (при цілеспрямованих рухах)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Атаксія (порушення координації)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Втрата больової чутливості</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Хорея</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Мозочок інтегрує рухові команди кори та сигналізацію від пропріорецепторів. Його деструкція веде до атаксії (порушення координації, хитка хода) та інтенційного тремору (тремтіння кінцівки, що з'являється виключно при наближенні до цілі).
+        </div>
+    </div>
+
+    <!-- Тест 2-8 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">8. Які два вида гальмування умовних рефлексів належать до внутрішнього (набутого) гальмування за І. Павловим?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Внутрішнє гальмування не виникає миттєво від зовнішнього чинника, а формується всередині кіркових зв'язків у процесі досвіду.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Позамежне гальмування</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Згасаюче гальмування</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зовнішнє гальмування</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Диференціювальне гальмування</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Безумовне гальмування</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Внутрішнє (умовне) гальмування є набутим та вимагає часу для вироблення. До нього відносяться: згасаюче гальмування (при відсутності підкріплення умовного сигналу безумовним) та диференціювальне гальмування (здатність чітко розрізняти близькі подразники).
+        </div>
+    </div>
+
+    <!-- Тест 2-9 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">9. До класичних гальмівних медіаторів центральної нервової системи належать дві такі речовини:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Один із цих медіаторів є домінуючим гальмом у головному мозку, а інший — переважно у спинному мозку.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">ГАМК (гамма-аміномасляна кислота)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Глутамат</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Гліцин</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Ацетилхоліну</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Норадреналін</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            ГАМК є основним гальмівним нейромедіатором у структурах головного мозку, а гліцин забезпечує процеси постсинаптичного гальмування в сегментах спинного мозку. Вони відкривають Cl⁻ або K⁺ канали. Глутамат — головний збуджувальний медіатор.
+        </div>
+    </div>
+
+    <!-- Тест 2-10 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">10. У пацієнта діагностовано хворобу Паркінсона (ураження стріопалідарної системи). Які дві характеристики відповідають цій патології?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Патогенез хвороби пов'язаний із руйнуванням пігментованих катехоламінергічних нейронів мезенцефалону.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Виникає внаслідок дефіциту медіатора дофаміну</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Головним симптомом є інтенційний тремор</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Уражується переважно чорна субстанція (substantia nigra)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Виникає внаслідок дефіциту ГАМК</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Супроводжується гіперкінезами (атетозом)</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            При хворобі Паркінсона відбуваються дегенерація дофамінергічних нейронів чорної речовини (substantia nigra) середнього мозку. Це веде до дефіциту дофаміну в смугастому тілі (striatum), що проявляється ригідністю м'язів та тремором спокою.
+        </div>
+    </div>
+
+    <!-- Тест 2-11 -->
+    <div class="question-block" data-type="multi" data-correct="AB">
+        <div class="question-text">11. Які дві фізіологічні реакції розвиваються при стимуляції парасимпатичної нервової системи (наприклад, блукаючого нерва)?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Парасимпатика є системою трофотропного забезпечення («відпочинок та травлення»). Згадайте її вплив на зіницю та серцевий ритм.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Звуження зіниць (міоз)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зниження частоти серцевих скорочень (брадикардія)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Розширення бронхів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зниження перистальтики кишківника</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Збільшення сили серцевих скорочень</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Стимуляція парасимпатичної нервової системи активує М-холінорецептори. В серці (через М₂-рецептори) це пригнічує активність синусового вузла, викликаючи брадикардію. В оці (через М₃-рецептори) стимуляція сфінктера зіниці веде до міозу (звуження зіниці).
+        </div>
+    </div>
+
+    <!-- Тест 2-12 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">12. Вкажіть два фізіологічні ефекти, що виникають внаслідок активації β₂-адренорецепторів під впливом симпато-адреналової системи:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Активація бета₂-рецепторів гладких м'язів підвищує цАМФ, що парадоксально призводить до глибокого розслаблення міоцитів.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Розслаблення гладких м'язів бронхів</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Звуження зіниць ока</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зниження тонусу та моторики травного тракту</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Посилення секреції шлункового соку</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Звуження кровоносних судин скелетних м'язів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Потенціал адреналіну діяти на β₂-адренорецептори зумовлює розслаблення гладкої мускулатури. В респіраторному тракті це викликає розширення бронхів, а в ШКТ це розслаблює стінки органів, призводячи до зниження тонусу та моторики.
+        </div>
+    </div>
+
+    <!-- Тест 2-13 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">13. Ацетилхолін діє в автономній нервовій системі як медіатор. Вкажіть два типу рецепторів, з якими він взаємодіє у цій системі:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ацетилхолін працює і в синапсах вегетативних вузлів, і в кінцевих синапсах парасимпатичних органів-мішеней.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">α₁-адренорецептори судин</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Nn-холінорецептори у вегетативних гангліях</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">М-холінорецептори на органах-мішенях</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">β₁-адренорецептори міокарда</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Nm-холінорецептори скелетних м'язів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            В автономній нервовій системі ацетилхолін є медіатором у вегетативних гангліях, де взаємодіє з нікотиновими рецепторами нейронального типу (Nn). Також він виділяється парасимпатичними волокнами на органи, де стимулює мускаринові (М) холінорецептори.
+        </div>
+    </div>
+
+    <!-- Тест 2-14 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">14. Під час переведення погляду з далеко розташованих предметів на близькі (акомодація) відбуваються два процеси:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Щоб сфокусуватися на близькому об'єкті, кришталик повинен за рахунок власної еластичності стати опуклішим. Що для цього робить війковий м'яз?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Натягнення циннових зв'язок</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Скорочення війкового м’яза</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Сплощення кришталика</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Збільшення заломлюючої сили ока (кривизни кришталика)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Розслаблення війкового м'яза</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Акомодація для близького зору забезпечується парасимпатичним імпульсом, який викликає скорочення війкового м'яза. Це послаблює натягнення циннових зв'язок, і кришталик стає опуклішим. Збільшення кривизни кришталика підвищує його заломлюючу силу.
+        </div>
+    </div>
+
+    <!-- Тест 2-15 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">15. У пацієнта внаслідок крововиливу уражена задня центральна звивина кори великих півкуль. Які два види чутливості випадуть з протилежного боку тіла?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Постцентральна звивина містить проекційне поле соматосенсорного аналізатора загальних видів чутливості.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Шкірна чутливість (тактильна, больова, त्यानुसार)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зорова чутливість</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пропріоцептивна чутливість (м'язово-суглобове відчуття)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Слухова чутливість</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Нюхова чутливість</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Задня центральна звивина приймає провідні шляхи загальної соматичної чутливості. Її руйнування веде до втрати шкірної чутливості та пропріоцептивної чутливості (глибоке м'язово-суглобове відчуття) з протилежного боку тіла.
+        </div>
+    </div>
+
+    <!-- Тест 2-16 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">16. Рецептори внутрішнього вуха (завитки та вестибулярного апарату) здатні специфічно реагувати на два такі подразники:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Обидва органи внутрішнього вуха є механорецепторними: волоскові клітини збуджуються коливаннями або зміщенням рідин (ендолімфи).</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Звукові хвилі</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Хімічний склад рідин організму</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зміну артеріального тиску</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Рух з кутовим та лінійним прискоренням</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зміну температури ендолімфи</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Рецепторні структури внутрішнього вуха є механорецепторами. Волоскові клітини завитки трансформують коливання рідини від звукових хвиль у нервові імпульси, а клітини вестибулярного апарату реагують на рухи із лінійним та кутовим прискоренням.
+        </div>
+    </div>
+
+    <!-- Тест 2-17 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">17. Які два гормони синтезуються в гіпоталамусі, але накопичуються і виділяються у кров із задньої частки гіпофіза?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ці два нонапептиди утворюються великоклітинними нейронами супраоптичного та паравентрикулярного ядер гіпоталамуса.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Окситоцин</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Соматотропін</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пролактин</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Вазопресин (Антидіуретичний гормон)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Тиреотропний гормон</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Окситоцин та вазопресин (антидіуретичний гормон) виробляються тілами нейронів ядер гіпоталамуса. Далі аксонами вони транспортуються у задню частку (нейрогіпофіз), де депонуються та секретуються у капіляри за потреби. СТГ, пролактин та ТТГ є гормонами аденогіпофіза.
+        </div>
+    </div>
+
+    <!-- Тест 2-18 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">18. Інсулін є головним анаболічним гормоном. Виберіть два його специфічні впливи на клітини-мішені:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Інсулін діє на накопичення енергетичних субстратів, блокуючи катаболічні шляхи розпаду ліпідів та глікогену.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Стимуляція переходу глюкози в глікоген (глікогенез)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Посилення розпаду білків (протеоліз)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пригнічення ліполізу в жировій тканині</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Стимуляція глюконеогенезу в печінці</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Підвищення рівня вільних жирних кислот у плазмі</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Інсулін знижує рівень глікемії, депонуючи глюкозу у формі глікогену (глікогенез). Також він чинить потужний антикатаболічний ефект: гальмує ліпазу в жирових клітинах, повністю пригнічуючи ліполіз. Глюконеогенез та протеоліз інсуліном блокуються.
+        </div>
+    </div>
+
+    <!-- Тест 2-19 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">19. Які два фактори або гормони забезпечують підвищення рівня іонів кальцію (Ca²⁺) у плазмі крові при розвитку гіпокальціємії?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Шукайте гормональний синергізм: один гормон вимиває кальцій з кісток, а інший — посилює його всмоктування у ШКТ.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Паратгормон</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Кальцитонін</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Активна форма вітаміну D (Кальцитріол)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Тироксин</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Альдостерон</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Паратгормон секретується у відповідь на падіння Са²⁺ та активує остеокласти для резорбції кістки. Також ПТГ у нирках стимулює утворення активної форми вітаміну D — кальцитріолу, який підвищує абсорбцію Са²⁺ з їжі в кишківнику. Кальцитонін діє як антагоніст.
+        </div>
+    </div>
+
+    <!-- Тест 2-20 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">20. Глюкокортикоїди (зокрема кортизол) є гормонами адаптації до стресу. Їкихня дія характеризується двома такими процесами:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Кортизол забезпечує мобілізацію енергії для стресової відповіді та має колосальний протизапальний потенціал.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Активація ліпогенезу (синтезу жирів)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшення глюконеогенезу в печінці</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Пригнічення активності фосфоліпази А2 (протизапальна дія)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Посилення секреції АКТГ за принципом позитивного зв'язку</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Стимуляція імунної системи</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Кортизол стимулює глюконеогенез у гепатоцитах, утворюючи глюкозу з невуглеводних джерел. Протизапальний ефект реалізується через інгібування фосфоліпази А2, що припиняє вихід арахідонової кислоти та каскад утворення простагландинів. Секреція АКТГ гальмується за негативним зворотним зв'язком.
+        </div>
+    </div>
+
+    <!-- Тест 2-21 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">21. Виберіть два правильні твердження щодо фізіологічної ролі гормону альдостерону:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Цей мінералокортикоїд діє на головні клітини дистальних канальців, затримуючи осмотично активний іон.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Він синтезується мозковою речовиною наднирників</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшує реабсорбцію іонів натрію (Na⁺) у дистальних канальцях нирок</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Сприяє затримці води та підвищенню об'єму циркулюючої крові</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Викликає масивну втрату натрію з сечею</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Його секреція стимулюється натрійуретичним пептидом</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Альдостерон (синтезується кору наднирників) стимулює реабсорбцію іонів Na⁺ з первинної сечі у кров у дистальних канальцях. Вода пасивно за законами осмосу слідує за натрієм, викликаючи затримку рідини та зростання ОЦК. Натрійуретичний пептид — антагоніст альдостерону.
+        </div>
+    </div>
+
+    <!-- Тест 2-22 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">22. Які два фактори спричиняють суттєве збільшення показника основного обміну в людини?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Основний обмін зростає під впливом гормонів-роз'єднувачів окисного фосфорилювання або при активації хімічного термогенезу проти холоду.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гіперфункція щитоподібної залози (тиреотоксикоз)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Тривале голодування</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Гіпофункція щитоподібної залози (мікседема)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зниження температури навколишнього середовища (вплив холоду)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зниження тонусу симпатичної нервової системи</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Тиреоїдні гормони при тиреотоксикозі роз'єднують процеси дихання та фосфорилювання в мітохондріях, що підвищує рівень основного обміну. Вплив низьких температур середовища рефлекторно активує симпатичну систему та хімічний термогенез, підвищуючи витрати енергії.
+        </div>
+    </div>
+
+    <!-- Тест 2-23 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">23. При перебуванні людини в умовах високої температури повітря (спека) для підтримки сталої температури "ядра" вмикаються такі два механізми тепловіддачі:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Коли температура середовища висока, теплопродукція пригнічується, а судини покривів різко міняють свій тонус для відведення тепла.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Посилення випаровування поту</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Звуження судин шкіри</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Посилення теплопроведення через одяг</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Розширення судин шкіри (вазодилатація)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Підвищення тонусу скелетних м'язів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            У спеку передній гіпоталамус стимулює потові залози для посилення випаровування вологи (поту) з поверхні шкіри — єдиного ефективного способу охолодження при високих температурах. Одночасно розширюються судини шкіри (вазодилатація) для відведення тепла. Звуження судин та тонус м'язів потрібні при холоді.
+        </div>
+    </div>
+
+    <!-- Тест 2-24 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">24. Кров IV (АВ) групи резус-позитивна (Rh+) відрізняється тим, що містить на мембрані еритроцитів такі два антигени:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Групи крові класифікують за наявністю специфічних глікопротеїнових антигенів (аглютиногенів) на клітинній мембрані еритроцита.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Аглютинін α</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Аглютиноген А</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Аглютинін β</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Аглютиноген В</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Антитіла до резус-фактора</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            За системою АВ0 четверта група крові характеризується кодомінантним вираженням двох поверхневих антигенів на еритроцитах — аглютиногену А та аглютиногену В. Через наявність цих антигенів у плазмі такої людини повністю відсутні природні антитіла (аглютиніни альфа та бета). Присутність білка системи Резус (Rh+) також фіксується як антиген.
+        </div>
+    </div>
+
+    <!-- Тест 2-25 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">25. При дії токсичних факторів можуть утворюватися патологічні сполуки гемоглобіну, що не здатні переносити кисень. Вкажіть дві такі сполуки:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Одна сполука виникає при отруєнні монооксидом вуглецю (чадним газом), а інша — при окисненні двовалентного заліза гема у тривалентне.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Оксигемоглобін</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Carbonilhemooglobin</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Карбгемоглобін</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Метгемоглобін</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Дезоксигемоглобін</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Карбоксигемоглобін (HbCO) утворюється при інгаляції чадного газу (CO), який має високу спорідненість до заліза гема, блокуючи транспорт O₂. Метгемоглобін (MetHb) виникає під дією окисників, які перетворюють залізо гема з Fe²⁺ у патологічний стан Fe³⁺, що втрачає здатність зв'язувати кисень.
+        </div>
+    </div>
+
+    <!-- Тест 2-26 -->
+    <div class="question-block" data-type="multi" data-correct="BE">
+        <div class="question-text">26. До природної системи антикоагулянтів (речовин, що пригнічують зсідання крові) належать два такі компоненти:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Шукайте гуморальні фактори протидії тромбоутворенню: один із них є кислим мукополісахаридом тучних клітин, а інший — плазмовим білком.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Тромбопластин</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Гепарин</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Фібриноген</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Іони кальцію (Ca²⁺)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Антитромбін III</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Антитромбін III — головний плазмовий білковий антикоагулант, який інактивує тромбін. Гепарин безпосередньо зв'язується з антитромбіном III, прискорюючи його гальмівну дію на каскад коагуляції у сотні разів. Тромбопластин, фібриноген та Са²⁺ є коагулянтами.
+        </div>
+    </div>
+
+    <!-- Тест 2-27 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">27. Вкажіть два фактори, що спричиняють зсув кривої дисоціації оксигемоглобіну вправо (полегшують віддачу кисню тканинам):</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Це фактори інтенсивного тканинного метаболізму (ефект Бора), пов'язані з накопиченням продуктів розпаду та закисленням середовища.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гіперкапнія (підвищення напруги CO₂)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зниження температури тіла (гіпотермія)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Ацидоз (зниження рН крові)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Алкалоз (зростання рН крові)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зменшення концентрації 2,3-дифосфогліцерату</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Зсув кривої дисоціації оксигемоглобіну вправо (ефект Бора) зменшує спорідненість Hb до кисню, полегшуючи оксигенацію тканин. Цей процес виникає під дією підвищення pCO₂ (гіперкапнія) та зростання концентрації іонів H⁺ (ацидоз).
+        </div>
+    </div>
+
+    <!-- Тест 2-28 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">28. Абсолютний дефіцит вітаміну К в організмі призведе до двох таких наслідків:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Вітамін К необхідний печінці для гамма-карбоксилювання факторів К-залежного протромбінового комплексу (II, VII, IX, X).</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гіпокоагуляція (сповільнення зсідання крові)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Посилення адгезії тромбоцитів</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Гіперкоагуляція</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Збільшення протромбінового часу</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зменшення часу кровотечі</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Вітамін К є коферментом у гепатоцитах, яка активує фактори коагуляції ІІ (протромбін), VII, ІХ та Х. При його дефіциті синтезуються неактивні білки, що веде до плазмового гемостазу — гіпокоагуляції та клінічного подовження протромбінового часу.
+        </div>
+    </div>
+
+    <!-- Тест 2-29 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">29. Довільна гіпервентиляція легень (надмірно часте і глибоке дихання) призводить до таких двох змін у крові:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">При надмірному виведенні легеневого газу CO₂ з організму зменшується вміст корисних кислотних еквівалентів вугільної кислоти в плазмі.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зменшення напруги CO₂ (гіпокапнія)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшення напруги CO₂ (гіперкапнія)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Розвиток газового (дихального) алкалозу</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Збільшення концентрації іонів водню (H⁺)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Розвиток дихального ацидозу</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Форсовано дихання вимиває CO₂ з організму. Це викликає падіння pCO₂ в артеріальній крові (гіпокапнію). Оскільки розчинений CO₂ формує вугільну кислоту, зменшення її пулу зміщує рівновагу плазми у лужний бік, зумовлюючи розвиток респіраторного алкалозу.
+        </div>
+    </div>
+
+    <!-- Тест 2-30 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">30. Які два фактори спричиняють збудження центральних хеморецепторів довгастого мозку та стимулюють активність дихального центру?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Центральні хеморецептори омиваються ліквором. Газ CO₂ легко долає гематоенцефалічний бар'єр, дисоціюючи у спинномозковій рідині на кислотні йони.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Підвищення напруги CO₂ в артеріальній крові (гіперкапнія)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Зниження напруги O₂ в артеріальній крові (гіпоксемія)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Збільшення рН спинномозкової рідини</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Збільшення концентрації іонів водню (H⁺) у спинномозковій рідині (лікворі)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зниження артеріального тиску</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            При артеріальній гіперкапнії газ CO₂ дифундує крізь ГЕБ у ліквор, де розпадається на H⁺ та HCO₃⁻. Пряме збільшення локальної концентрації протонів H⁺ (закислення ліквору) подразнює хеморецептори, активуючи дихальний центр.
+        </div>
+    </div>
+
+    <!-- Тест 2-31 -->
+    <div class="question-block" data-type="multi" data-correct="CD">
+        <div class="question-text">31. Для оцінки дихання використовують показник функціональної залишкової ємності (ФЗЄ). Вона складається з таких двох об'ємів:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">ФЗЄ — це повітряний буфер, який залишається в легенях після здійснення звичайного спокійного (не форсованого) видиху.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Дихального об'єму (ДО)</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Резервного об'єму вдиху (РОвд)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Резервного об'єму видиху (РОвид)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Залишкового об'єму (ЗО)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Об'єму анатомічного мертвого простору</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Функціональна залишкова ємність (ФЗЄ) відображає об'єм повітря в легенях наприкінці спокійного видиху. Цей пул формується додаванням резервного об'єму видиху (РОвид) та залишкового об'єму (ЗО).
+        </div>
+    </div>
+
+    <!-- Тест 2-32 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">32. Сутність довгострокової адаптації системи дихання людини до умов високогір'я (дефіциту O₂) полягає у двох таких пристосувальних змінах:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Довгострокова адаптація включає структурно-гуморальну перебудову для збільшення транспорту та дифузії O₂ в умовах гіпоксії.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зменшення частоти серцевих скорочень</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшення хвилинного об'єму дихання (гіпервентиляція)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-text">Зменшення кількості еритроцитів</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Підвищення секреції еритропоетину та утворення еритроцитів</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зниження дифузійної здатності легень</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            При акліматизації стійка гіпоксія викликає стійке зростання хвилинного об'єму дихання (гіпервентиляція). Паралельно нирки секретують гормон еритропоетин, який активує еритропоез у кістковому мозку, що призводить до зростання кількості еритроцитів.
+        </div>
+    </div>
+
+    <!-- Тест 2-33 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">33. Які два твердження правильно характеризують стан клапанного апарату серця під час фази ізометричного скорочення шлуночків?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Під час фази ізометричного скорочення тиск у шлуночках стрімко зростає, проте півмісяцеві клапани аорти та легеневого стовбура ще закриті.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Атріовентрикулярні (мітральний та тристулковий) клапани відкриті</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Атріовентрикулярні клапани закриті</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Півмісяцеві (аортальний та легеневий) клапани відкриті</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Півмісяцеві клапани закриті</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Мітральний клапан закритий, а аортальний відкритий</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            На початку скорочення тиск перевищує передсердний, тому атріовентрикулярні клапани закриваються. Оскільки тиск у шлуночках ще нижчий за тиск в аорті, півмісяцеві клапани залишаються також закритими. Шлуночки скорочуються як замкнені камери.
+        </div>
+    </div>
+
+    <!-- Тест 2-34 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">34. Які дві зміни показників гемодинаміки є головною причиною підвищення систолічного артеріального тиску під час інтенсивного фізичного навантаження?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Систолічний АТ відображає роботу серцевого викиду, який за законами гемодинаміки різко активується під впливом ергорефлексів.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зниження загального периферичного опору судин</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшення частоти серцевих скорочень</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Збільшення хвилинного об'єму крові (ХОК)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-text">Зменшення ударного об'єму</span></li>
+            <li class="option-item" data-letter="E"><span class="option-text">Збільшення в'язкості крові</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Під час фізичної роботи симпато-адреналова система викликає зростання ЧСС та підсилює ударний об'єм. Їх перемноження створює збільшення Хвилинного об'єму крові (ХОК), що зумовлює стрімкий стрибок систолічного артеріального тиску.
+        </div>
+    </div>
+
+    <!-- Тест 2-35 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">35. За допомогою електрокардіографії (ЕКГ) можна безпосередньо оцінити дві такі фізіологічні властивості серцевого м'яза:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">ЕКГ реєструє виключно сумарні біоелектричні потенціали генерації та поширення імпульсів у серці, а не його механічну роботу.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Скоротливість</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Провідність</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Автоматія</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Механічна сила серцевого викиду</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Еластичність клапанів</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Електрокардіографія дозволяє оцінити автоматію (ритмічність генерації імпульсів) та провідність (швидкість проходження збудження по провідній системі). Скоротливість та силу викиду ЕКГ безпосередньо не вимірює.
+        </div>
+    </div>
+
+    <!-- Тест 2-36 -->
+    <div class="question-block" data-type="multi" data-correct="AC">
+        <div class="question-text">36. При раптовому підвищенні артеріального тиску активуються барорецептори дуги аорти та каротидного синуса. Це запускає депресорний рефлекс, що проявляється двома змінами:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Депресорний рефлекс спрямований на зниження тиску. Які гальмівні команди повинен дати довгастий мозок серцю та судинам на периферії?</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Зменшенням частоти серцевих скорочень</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Збільшенням хвилинного об'єму крові</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Розширенням периферичних судин (зниженням тонусу)</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Звуженням артеріол</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Підвищенням тонусу симпатичного відділу ЦНС</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Аферентна імпульсація активує ядро блукаючого нерва та гальмує симпатичний центр. Вагусний вплив викликає зменшення частоти серцевих скорочень. Пригнічення симпатичного тонусу викликає розширення артеріол, що знижує загальний опір та нормалізує АТ.
+        </div>
+    </div>
+
+    <!-- Тест 2-37 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">37. Вкажіть два компоненти слини, які забезпечують її захисні властивості (бактерицидність та захист слизової від пошкоджень):</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Шукайте один бактерицидний білок-фермент, який руйнує стінки мікробів, та один в'язкий глікопротеїн для обволікання харчової грудки.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Альфа-амілаза</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Лізоцим</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Мальтаза</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Муцин</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Хлорид натрію</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Лізоцим (мурамідаза) є ферментом антибактеріального захисту, що викликає лізис клітинної стінки бактерій. Муцин — глікопротеїн, який надає слині в'язкості, обволікає слизову оболонку, захищаючи її від механічних мікропошкоджень.
+        </div>
+    </div>
+
+    <!-- Тест 2-38 -->
+    <div class="question-block" data-type="multi" data-correct="BD">
+        <div class="question-text">38. Які два гастроінтестинальні гормони є головними стимуляторами секреції підшлункового соку (ферментів та бікарбонатів)?</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ці два дуоденальні гормони виділяються у відповідь на кислий хімус та продукти розпаду жирів/білків, що надходять зі шлунка.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Гастрин</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Секретин</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Гістамін</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Холецистокінін (панкреозимін)</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Соматостатин</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Секретин виробляється у відповідь на закислення і стимулює виділення води та іонів бікарбонатів (HCO₃⁻) для нейтралізації кислоти. Холецистокінін (панкреозимін) стимулює ацинарні клітини залози до масивного виділення безпосередньо травних ферментів.
+        </div>
+    </div>
+
+    <!-- Тест 2-39 -->
+    <div class="question-block" data-type="multi" data-correct="AD">
+        <div class="question-text">39. Процес реабсорбції у канальцях нефрона має сувору топографію. Виберіть два правильні твердження щодо цього процесу:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Згадайте, де здійснюється 100% повернення цінних поживних речовин і який іонний симпорт на апікальній мембрані це забезпечує.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Облігатна (обов'язкова) реабсорбція 100% амінокислот відбувається у проксимальному канальці</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Реабсорбція глюкози здійснюється у збірних трубках</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Реабсорбція води у дистальних канальцях регулюється альдостероном</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Транспорт глюкози у проксимальному канальці відбувається шляхом симпорту з іонами натрію</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Реабсорбція білків відбувається у петлі Генле</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            У проксимальному звивистому канальці відбувається облігатна реабсорбція 100% амінокислот та глюкози. На молекулярному рівні транспорт глюкози здійснюється через білки-котранспортери (симпорт) разом із іонами Na⁺.
+        </div>
+    </div>
+
+    <!-- Тест 2-40 -->
+    <div class="question-block" data-type="multi" data-correct="BC">
+        <div class="question-text">40. Виникнення масивних набряків у пацієнтів із захворюваннями нирок найчастіше зумовлене поєднанням двох таких патогенетичних факторів:</div>
+        <div class="btn-panel"><button class="btn-hint" onclick="toggleHint(this)">Підказка</button></div>
+        <div class="hint-text">Ушкодження клубочкового фільтра призводить до втрати білків плазми та порушення балансу сил Старлінга у системних капілярах.</div>
+        <ul class="options-list">
+            <li class="option-item" data-letter="A"><span class="option-letter">A.</span><span class="option-text">Підвищення осмотичного тиску плазми крові</span></li>
+            <li class="option-item" data-letter="B"><span class="option-letter">B.</span><span class="option-text">Масивна втрата високомолекулярних білків із сечею (протеїнурія)</span></li>
+            <li class="option-item" data-letter="C"><span class="option-letter">C.</span><span class="option-text">Зниження онкотичного тиску плазми крові</span></li>
+            <li class="option-item" data-letter="D"><span class="option-letter">D.</span><span class="option-text">Зниження фільтраційного тиску в клубочках</span></li>
+            <li class="option-item" data-letter="E"><span class="option-letter">E.</span><span class="option-text">Зменшення проникності ниртового фільтра</span></li>
+        </ul>
+        <div class="score-info"></div>
+        <div class="explanation-block">
+            <div class="explanation-title">Пояснення:</div>
+            Розвиток ниркових набряків запускається протеїнурією — масивною втратою альбумінів через уражену мембрану клубочків. Падіння концентрації білків призводить до зниження онкотичного тиску плазми крові, і рідина масивно виходить в інтерстицій.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Глобальний статус завершення тесту
+    let examSubmitted = false;
+    // Зберігаємо вибори користувача: { questionIndex: [letters] }
+    let userSelections = {};
+
+    // Функція відкриття/закриття підказок (працює завжди)
+    function toggleHint(btn) {
+        const block = btn.parentElement.nextElementSibling;
+        if (block.style.display === "block") {
+            block.style.display = "none";
+            btn.innerText = "Підказка";
+        } else {
+            block.style.display = "block";
+            btn.innerText = "Сховати";
+        }
+    }
+
+    // Обробка кліків по варіантах під час тестування
+    document.querySelectorAll('.question-block').forEach((block, qIdx) => {
+        const type = block.getAttribute('data-type');
+        const items = block.querySelectorAll('.option-item');
+        userSelections[qIdx] = [];
+
+        items.forEach(item => {
+            item.addEventListener('click', () => {
+                if (examSubmitted) return; // Якщо тест здано — вибір заблоковано
+
+                const letter = item.getAttribute('data-letter');
+
+                if (type === 'single') {
+                    // Знімаємо виділення з інших
+                    items.forEach(el => el.classList.remove('selected'));
+                    item.classList.add('selected');
+                    userSelections[qIdx] = [letter];
+                } else if (type === 'multi') {
+                    if (userSelections[qIdx].includes(letter)) {
+                        // Видаляємо вибір
+                        userSelections[qIdx] = userSelections[qIdx].filter(l => l !== letter);
+                        item.classList.remove('selected');
+                    } else {
+                        // Обмежуємо вибір максимум двома варіантами
+                        if (userSelections[qIdx].length < 2) {
+                            userSelections[qIdx].push(letter);
+                            item.classList.add('selected');
+                        }
+                    }
+                }
+            });
+        });
+    });
+
+    // Функція перевірки та підрахунку балів
+    function submitExam() {
+        if (examSubmitted) {
+            alert("Цей тест уже перевірено!");
+            return;
+        }
+
+        examSubmitted = true;
+        // Ховаємо плаваючу кнопку, щоб не заважала читати розбори
+        document.getElementById('floatingSubmitBtn').style.display = 'none';
+
+        let totalScore = 0;
+        let section1Score = 0;
+        let section2Score = 0;
+
+        document.querySelectorAll('.question-block').forEach((block, qIdx) => {
+            const type = block.getAttribute('data-type');
+            const correctAns = block.getAttribute('data-correct'); // Рядок виду "A" або "BD"
+            const items = block.querySelectorAll('.option-item');
+            const expBlock = block.querySelector('.explanation-block');
+            const scoreInfo = block.querySelector('.score-info');
+            const userAns = userSelections[qIdx] || [];
+
+            let qScore = 0;
+
+            if (type === 'single') {
+                const chosen = userAns[0] || "";
+                items.forEach(item => {
+                    const l = item.getAttribute('data-letter');
+                    item.classList.remove('selected'); // Прибираємо стиль тестування
+
+                    if (l === correctAns) {
+                        if (chosen === correctAns) {
+                            item.classList.add('correct-match');
+                            qScore = 1;
+                        } else {
+                            item.classList.add('missed-match'); // Показуємо, який мав бути
+                        }
+                    } else if (l === chosen) {
+                        item.classList.add('incorrect-match');
+                    }
+                });
+                section1Score += qScore;
+                scoreInfo.innerText = `Отримано балів: ${qScore} з 1`;
+            } else if (type === 'multi') {
+                // Масив правильних літер
+                const correctLetters = correctAns.split('');
+                
+                // Рахуємо кількість правильних серед обраних
+                let correctCount = 0;
+                let incorrectCount = 0;
+
+                userAns.forEach(l => {
+                    if (correctLetters.includes(l)) {
+                        correctCount++;
+                    } else {
+                        incorrectCount++;
+                    }
+                });
+
+                // Правила оцінювання Розділу 2:
+                // 2 правильні відповіді — 1 бал
+                // 1 правильна і 0 неправильних (якщо обрав лише одну) — 0.5 балів
+                // 1 правильна і 1 неправильна — 0 балів
+                // 0 правильних — 0 балів
+                if (correctCount === 2 && incorrectCount === 0) {
+                    qScore = 1;
+                } else if (correctCount === 1 && incorrectCount === 0) {
+                    qScore = 0.5;
+                } else {
+                    qScore = 0;
+                }
+
+                items.forEach(item => {
+                    const l = item.getAttribute('data-letter');
+                    item.classList.remove('selected');
+
+                    const isCorrect = correctLetters.includes(l);
+                    const isSelected = userAns.includes(l);
+
+                    if (isCorrect) {
+                        if (isSelected) {
+                            item.classList.add('correct-match');
+                        } else {
+                            item.classList.add('missed-match'); // Мав бути обраний, але пропущений
+                        }
+                    } else if (isSelected) {
+                        item.classList.add('incorrect-match'); // Обраний помилково
+                    }
+                });
+
+                section2Score += qScore;
+                scoreInfo.innerText = `Отримано балів: ${qScore} з 1`;
+            }
+
+            // Показуємо молекулярно-фізіологічне пояснення під тестом
+            expBlock.style.display = "block";
+        });
+
+        // Виведення результуючої панелі вгорі сторінки
+        totalScore = section1Score + section2Score;
+        document.getElementById('resultScore').innerText = `Ваш загальний результат: ${totalScore} балів`;
+        document.getElementById('resultDetails').innerText = `Розділ І: ${section1Score} б. | Розділ ІІ: ${section2Score} б.`;
+        
+        const resPanel = document.getElementById('resultPanel');
+        resPanel.style.display = "block";
+        
+        // Автоматичний скролл до результатів вгору сторінки
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
